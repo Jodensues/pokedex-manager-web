@@ -71,10 +71,12 @@ def _variantes_nom_ext(nom: str) -> list[str]:
             variantes.append(cle_comparaison_nom(str(nom).split(sep, 1)[1]))
     return [v for v in dict.fromkeys(variantes) if v]
 
+HEADERS_HTTP = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PokedexManager/2.0"}
+
 def synchroniser_tous_symboles_base(df_actuel: pd.DataFrame) -> int:
     sets_fr = charger_sets_tcgdex_fr()
     try:
-        r_en = requests.get(TCGDEX_EN, timeout=10)
+        r_en = requests.get(TCGDEX_EN, headers=HEADERS_HTTP, timeout=15)
         sets_en = r_en.json() if r_en.status_code == 200 else []
     except Exception:
         sets_en = []
@@ -94,6 +96,7 @@ def synchroniser_tous_symboles_base(df_actuel: pd.DataFrame) -> int:
             if res:
                 nb_ok += 1
     return nb_ok
+
 def trouver_dernier_json_telechargements(motif: str = "products_singles*.json") -> str | None:
     dossier_dl = str(Path.home() / "Downloads")
     if not os.path.isdir(dossier_dl):
@@ -103,24 +106,26 @@ def trouver_dernier_json_telechargements(motif: str = "products_singles*.json") 
         return None
     return max(fichiers, key=os.path.getmtime)
 
-@st.cache_data(ttl=3600)
 def charger_sets_tcgdex_fr():
-    try:
-        resp = requests.get(TCGDEX_FR, timeout=10)
-        if resp.status_code == 200:
-            return resp.json()
-    except Exception:
-        pass
+    for url_api in [TCGDEX_FR, "https://tcgdex.net"]:
+        try:
+            resp = requests.get(url_api, headers=HEADERS_HTTP, timeout=15)
+            if resp.status_code == 200:
+                data = resp.json()
+                if data:
+                    return data
+        except Exception:
+            continue
     return []
 
 @st.cache_data(ttl=3600)
 def charger_details_set_bilingue(set_id):
     fr_data, en_data = {}, {}
     try:
-        r_fr = requests.get(f"{TCGDEX_FR}/{set_id}", timeout=15)
+        r_fr = requests.get(f"{TCGDEX_FR}/{set_id}", headers=HEADERS_HTTP, timeout=15)
         if r_fr.status_code == 200:
             fr_data = r_fr.json()
-        r_en = requests.get(f"{TCGDEX_EN}/{set_id}", timeout=15)
+        r_en = requests.get(f"{TCGDEX_EN}/{set_id}", headers=HEADERS_HTTP, timeout=15)
         if r_en.status_code == 200:
             en_data = r_en.json()
     except Exception:
