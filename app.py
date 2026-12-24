@@ -73,26 +73,21 @@ st.markdown("""
 <style>
     .stApp {
         background: radial-gradient(circle at 15% 10%, #172544 0%, #0B0F19 45%, #070A12 100%) !important;
-        color: #F1F5F9;
+        color: #F1F5F9 !important;
     }
-    .block-container {
-        padding-top: 1.8rem !important;
-        padding-bottom: 1.5rem !important;
-    }
+    .block-container { padding-top: 1.8rem !important; padding-bottom: 1.5rem !important; }
+
+    /* Bannière Pokédex Hi-Tech */
     .pokedex-banner {
-        background: linear-gradient(135deg, rgba(26, 34, 53, 0.92) 0%, rgba(35, 20, 38, 0.92) 55%, rgba(127, 29, 29, 0.9) 100%);
+        background: linear-gradient(135deg, rgba(26, 34, 53, 0.94) 0%, rgba(35, 20, 38, 0.94) 55%, rgba(127, 29, 29, 0.92) 100%);
         backdrop-filter: blur(12px);
         padding: 0.9rem 1.4rem;
         border-radius: 16px;
         color: #F1F5F9;
         margin-bottom: 0.9rem;
-        box-shadow: 0 8px 28px rgba(227, 53, 13, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 28px rgba(227, 53, 13, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
         border: 1.5px solid #E3350D;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
+        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }
     .pokedex-left { display: flex; align-items: center; gap: 14px; }
     .pokedex-lens {
@@ -107,88 +102,112 @@ st.markdown("""
     .led-r { background: #EF4444; box-shadow: 0 0 6px #EF4444; }
     .led-y { background: #F59E0B; box-shadow: 0 0 6px #F59E0B; }
     .led-g { background: #22C55E; box-shadow: 0 0 6px #22C55E; }
-    .pokedex-banner h1 { color: #FFFFFF !important; margin: 0; font-size: 1.65rem; letter-spacing: 0.5px; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+    .pokedex-banner h1 { color: #FFFFFF !important; margin: 0; font-size: 1.65rem; letter-spacing: 0.5px; }
     .pokedex-badge {
-        background: rgba(15, 23, 42, 0.75);
-        border: 1px solid rgba(56, 189, 248, 0.45);
-        color: #7DD3FC;
-        padding: 5px 12px;
-        border-radius: 999px;
-        font-weight: 600;
-        font-size: 0.85rem;
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(56, 189, 248, 0.5);
+        color: #7DD3FC; padding: 5px 12px; border-radius: 999px; font-weight: 600; font-size: 0.85rem;
     }
+
+    /* Titres et sous-titres dans tous les onglets */
+    h2, h3 {
+        color: #F8FAFC !important;
+        border-left: 4px solid #38BDF8;
+        padding-left: 10px;
+        margin-top: 0.4rem !important;
+    }
+    h4, h5 { color: #7DD3FC !important; }
+
+    /* Cartes KPI vitrées */
     div[data-testid="stMetric"] {
-        background: linear-gradient(145deg, rgba(26, 34, 53, 0.85), rgba(15, 23, 42, 0.92)) !important;
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(56, 189, 248, 0.25) !important;
+        background: linear-gradient(145deg, rgba(26, 34, 53, 0.88), rgba(15, 23, 42, 0.95)) !important;
+        border: 1px solid rgba(56, 189, 248, 0.28) !important;
         border-left: 4px solid #E3350D !important;
-        border-radius: 12px !important;
-        padding: 10px 14px !important;
+        border-radius: 12px !important; padding: 10px 14px !important;
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
-        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    div[data-testid="stMetric"]:hover {
-        transform: translateY(-2px);
-        border-color: #38BDF8 !important;
-        box-shadow: 0 6px 20px rgba(56, 189, 248, 0.2);
-    }
-    div[data-testid="stMetricLabel"] p { color: #94A3B8 !important; font-size: 0.8rem !important; text-transform: uppercase; letter-spacing: 0.4px; }
+    div[data-testid="stMetricLabel"] p { color: #94A3B8 !important; font-size: 0.78rem !important; text-transform: uppercase; }
     div[data-testid="stMetricValue"] div { color: #F8FAFC !important; font-size: 1.32rem !important; font-weight: 700 !important; }
-    div[data-testid="stDataFrame"], div[data-testid="stDataEditor"] {
-        background-color: rgba(22, 30, 49, 0.9) !important;
-        border-radius: 12px !important;
-        border: 1px solid rgba(56, 189, 248, 0.25) !important;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+
+    /* Menus déroulants, champs texte et numériques sombres */
+    div[data-baseweb="select"] > div, div[data-baseweb="input"] > div {
+        background-color: #161E31 !important;
+        border: 1px solid rgba(56, 189, 248, 0.35) !important;
+        border-radius: 10px !important;
+        color: #F8FAFC !important;
     }
+    label p { color: #CBD5E1 !important; font-weight: 600 !important; }
+    /* Boutons d'action Pokédex */
+    button[kind="primary"] {
+        background: linear-gradient(135deg, #E3350D 0%, #B91C1C 100%) !important;
+        border: 1px solid #38BDF8 !important;
+        color: #FFFFFF !important;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
+        box-shadow: 0 0 14px rgba(227, 53, 13, 0.45) !important;
+    }
+    button[kind="secondary"], a[data-testid="stLinkButton"] {
+        background: linear-gradient(145deg, #1E293B, #0F172A) !important;
+        border: 1px solid rgba(56, 189, 248, 0.4) !important;
+        color: #E2E8F0 !important;
+        border-radius: 10px !important;
+    }
+    button[kind="secondary"]:hover, a[data-testid="stLinkButton"]:hover {
+        border-color: #38BDF8 !important;
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.3) !important;
+    }
+
+    /* Panneaux dépliables (Expanders) et Alertes */
+    div[data-testid="stExpander"] {
+        background: rgba(22, 30, 49, 0.85) !important;
+        border: 1px solid rgba(56, 189, 248, 0.3) !important;
+        border-radius: 12px !important;
+    }
+    div[data-testid="stAlert"] {
+        background: rgba(22, 30, 49, 0.92) !important;
+        border: 1px solid rgba(56, 189, 248, 0.35) !important;
+        border-radius: 12px !important;
+        color: #F1F5F9 !important;
+    }
+
+    /* Barre de progression lumineuse */
+    div[data-testid="stProgress"] > div > div > div {
+        background: linear-gradient(90deg, #E3350D 0%, #F59E0B 50%, #38BDF8 100%) !important;
+    }
+
+    /* Tableaux et éditeurs */
+    div[data-testid="stDataFrame"], div[data-testid="stDataEditor"] {
+        background-color: rgba(22, 30, 49, 0.92) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(56, 189, 248, 0.3) !important;
+    }
+
+    /* Onglets principaux */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
-        background: rgba(15, 23, 42, 0.85);
-        padding: 8px;
-        border-radius: 14px;
-        border: 1px solid rgba(56, 189, 248, 0.25);
-        overflow-x: auto;
+        gap: 8px; background: rgba(15, 23, 42, 0.9); padding: 8px;
+        border-radius: 14px; border: 1px solid rgba(56, 189, 248, 0.3); overflow-x: auto;
     }
     .stTabs [data-baseweb="tab"] {
-        flex: 1;
-        justify-content: center;
-        align-items: center;
-        min-height: 50px;
-        background: rgba(30, 41, 59, 0.75);
-        border-radius: 10px;
-        padding: 8px 12px;
-        color: #CBD5E1;
-        border: 1px solid #334155;
-        transition: all 0.2s ease;
-    }
-    .stTabs [data-baseweb="tab"]:hover {
-        border-color: #38BDF8;
-        color: #FFFFFF;
-        box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+        flex: 1; justify-content: center; align-items: center; min-height: 50px;
+        background: rgba(30, 41, 59, 0.8); border-radius: 10px; padding: 8px 12px;
+        color: #CBD5E1; border: 1px solid #334155;
     }
     button[data-baseweb="tab"], button[data-baseweb="tab"] * { font-size: 0.98rem !important; font-weight: 700 !important; }
     .stTabs [aria-selected="true"] {
         background: linear-gradient(135deg, #E3350D 0%, #991B1B 100%) !important;
-        color: #FFFFFF !important;
-        border: 1.5px solid #38BDF8 !important;
-        box-shadow: 0 0 16px rgba(227, 53, 13, 0.45);
+        color: #FFFFFF !important; border: 1.5px solid #38BDF8 !important;
+        box-shadow: 0 0 16px rgba(227, 53, 13, 0.5);
     }
+
+    /* Cartes d'accueil Hub */
     .hub-card {
         background: linear-gradient(145deg, rgba(26, 34, 53, 0.9), rgba(15, 23, 42, 0.95));
-        border: 1px solid rgba(56, 189, 248, 0.25);
-        border-top: 3px solid #E3350D;
-        border-radius: 14px;
-        padding: 0.95rem 1.1rem;
-        margin-bottom: 0.75rem;
-        height: 118px !important;
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-        transition: transform 0.2s ease, border-color 0.2s ease;
+        border: 1px solid rgba(56, 189, 248, 0.25); border-top: 3px solid #E3350D;
+        border-radius: 14px; padding: 0.95rem 1.1rem; margin-bottom: 0.75rem;
+        height: 118px !important; box-sizing: border-box;
+        display: flex; flex-direction: column; justify-content: center;
     }
-    .hub-card:hover { transform: translateY(-2px); border-color: #38BDF8; }
-    .hub-card h4 { color: #38BDF8; margin: 0 0 0.3rem 0; font-size: 1.02rem; }
+    .hub-card h4 { color: #38BDF8 !important; margin: 0 0 0.3rem 0; font-size: 1.02rem; }
     .hub-card p { color: #CBD5E1; font-size: 0.88rem; margin: 0; }
 </style>
 """, unsafe_allow_html=True)
