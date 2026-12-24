@@ -42,9 +42,9 @@ def verifier_mot_de_passe() -> bool:
         return True
 
     st.markdown("""
-    <div style="max-width:420px; margin:4rem auto 1rem auto; background:#1A2235; padding:1.8rem; border-radius:14px; border:1.5px solid #E3350D; text-align:center;">
+    <div style="max-width:420px; margin:4rem auto 1rem auto; background:linear-gradient(145deg,#1A2235,#0F172A); padding:1.8rem; border-radius:16px; border:1.5px solid #E3350D; box-shadow:0 0 25px rgba(227,53,13,0.35); text-align:center;">
         <h2 style="color:#FFFFFF; margin-top:0;">🔴 Pokédex Manager</h2>
-        <p style="color:#CBD5E1; font-size:0.95rem;">Accès privé sécurisé — Saisissez votre mot de passe</p>
+        <p style="color:#7DD3FC; font-size:0.95rem;">Accès privé sécurisé — Saisissez votre mot de passe</p>
     </div>
     """, unsafe_allow_html=True)
     _, col_c, _ = st.columns([1, 1.2, 1])
@@ -71,78 +71,128 @@ if "mode_focus" not in st.session_state:
 
 st.markdown("""
 <style>
-    .stApp { background-color: #111625; color: #F1F5F9; }
-    .block-container { padding-top: 2.2rem !important; padding-bottom: 1.5rem !important; }
-    .pokedex-banner {
-        background: linear-gradient(135deg, #1A2235 0%, #231824 55%, #7F1D1D 100%);
-        padding: 0.85rem 1.4rem;
-        border-radius: 14px;
+    .stApp {
+        background: radial-gradient(circle at 15% 10%, #172544 0%, #0B0F19 45%, #070A12 100%) !important;
         color: #F1F5F9;
-        margin-bottom: 0.85rem;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    .block-container {
+        padding-top: 1.8rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+    .pokedex-banner {
+        background: linear-gradient(135deg, rgba(26, 34, 53, 0.92) 0%, rgba(35, 20, 38, 0.92) 55%, rgba(127, 29, 29, 0.9) 100%);
+        backdrop-filter: blur(12px);
+        padding: 0.9rem 1.4rem;
+        border-radius: 16px;
+        color: #F1F5F9;
+        margin-bottom: 0.9rem;
+        box-shadow: 0 8px 28px rgba(227, 53, 13, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
         border: 1.5px solid #E3350D;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
     }
-    .pokedex-banner h1 { color: #FFFFFF !important; margin: 0; font-size: 1.8rem; }
-    .pokedex-banner span { color: #F59E0B; font-weight: 600; font-size: 0.95rem; }
+    .pokedex-left { display: flex; align-items: center; gap: 14px; }
+    .pokedex-lens {
+        width: 38px; height: 38px; border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #7DD3FC 0%, #0284C7 55%, #0C4A6E 100%);
+        border: 3px solid #E2E8F0;
+        box-shadow: 0 0 14px #38BDF8, inset 0 -3px 6px rgba(0, 0, 0, 0.5);
+        flex-shrink: 0;
+    }
+    .pokedex-leds { display: flex; gap: 6px; margin-bottom: 3px; }
+    .led { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .led-r { background: #EF4444; box-shadow: 0 0 6px #EF4444; }
+    .led-y { background: #F59E0B; box-shadow: 0 0 6px #F59E0B; }
+    .led-g { background: #22C55E; box-shadow: 0 0 6px #22C55E; }
+    .pokedex-banner h1 { color: #FFFFFF !important; margin: 0; font-size: 1.65rem; letter-spacing: 0.5px; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+    .pokedex-badge {
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        color: #7DD3FC;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
     div[data-testid="stMetric"] {
-        background-color: #1A2235 !important;
-        border: 1px solid #2D3748 !important;
+        background: linear-gradient(145deg, rgba(26, 34, 53, 0.85), rgba(15, 23, 42, 0.92)) !important;
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(56, 189, 248, 0.25) !important;
         border-left: 4px solid #E3350D !important;
-        border-radius: 10px !important;
+        border-radius: 12px !important;
         padding: 10px 14px !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    div[data-testid="stMetricLabel"] p { color: #94A3B8 !important; font-size: 0.82rem !important; }
-    div[data-testid="stMetricValue"] div { color: #F8FAFC !important; font-size: 1.35rem !important; }
+    div[data-testid="stMetric"]:hover {
+        transform: translateY(-2px);
+        border-color: #38BDF8 !important;
+        box-shadow: 0 6px 20px rgba(56, 189, 248, 0.2);
+    }
+    div[data-testid="stMetricLabel"] p { color: #94A3B8 !important; font-size: 0.8rem !important; text-transform: uppercase; letter-spacing: 0.4px; }
+    div[data-testid="stMetricValue"] div { color: #F8FAFC !important; font-size: 1.32rem !important; font-weight: 700 !important; }
     div[data-testid="stDataFrame"], div[data-testid="stDataEditor"] {
-        background-color: #1E2638 !important;
-        border-radius: 10px !important;
-        border: 1px solid #2D3748 !important;
+        background-color: rgba(22, 30, 49, 0.9) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(56, 189, 248, 0.25) !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     }
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
-        background-color: #1A2235;
+        background: rgba(15, 23, 42, 0.85);
         padding: 8px;
-        border-radius: 12px;
-        border: 1px solid #2D3748;
+        border-radius: 14px;
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        overflow-x: auto;
     }
     .stTabs [data-baseweb="tab"] {
         flex: 1;
         justify-content: center;
         align-items: center;
-        min-height: 56px;
-        background-color: #1E2638;
-        border-radius: 8px;
-        padding: 10px 12px;
+        min-height: 50px;
+        background: rgba(30, 41, 59, 0.75);
+        border-radius: 10px;
+        padding: 8px 12px;
         color: #CBD5E1;
         border: 1px solid #334155;
+        transition: all 0.2s ease;
     }
-    .stTabs [data-baseweb="tab"]:hover { border-color: #F59E0B; color: #FFFFFF; }
-    button[data-baseweb="tab"], button[data-baseweb="tab"] * { font-size: 1.02rem !important; font-weight: 700 !important; }
+    .stTabs [data-baseweb="tab"]:hover {
+        border-color: #38BDF8;
+        color: #FFFFFF;
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+    button[data-baseweb="tab"], button[data-baseweb="tab"] * { font-size: 0.98rem !important; font-weight: 700 !important; }
     .stTabs [aria-selected="true"] {
-        background: linear-gradient(135deg, #E3350D 0%, #B91C1C 100%) !important;
+        background: linear-gradient(135deg, #E3350D 0%, #991B1B 100%) !important;
         color: #FFFFFF !important;
-        border: 1.5px solid #F59E0B !important;
+        border: 1.5px solid #38BDF8 !important;
+        box-shadow: 0 0 16px rgba(227, 53, 13, 0.45);
     }
     .hub-card {
-        background-color: #1A2235;
-        border: 1px solid #2D3748;
+        background: linear-gradient(145deg, rgba(26, 34, 53, 0.9), rgba(15, 23, 42, 0.95));
+        border: 1px solid rgba(56, 189, 248, 0.25);
         border-top: 3px solid #E3350D;
-        border-radius: 12px;
-        padding: 0.9rem 1rem;
-        margin-bottom: 0.7rem;
+        border-radius: 14px;
+        padding: 0.95rem 1.1rem;
+        margin-bottom: 0.75rem;
         height: 118px !important;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
         justify-content: center;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .hub-card h4 { color: #F59E0B; margin: 0 0 0.3rem 0; }
-    .hub-card p { color: #CBD5E1; font-size: 0.9rem; margin: 0; }
+    .hub-card:hover { transform: translateY(-2px); border-color: #38BDF8; }
+    .hub-card h4 { color: #38BDF8; margin: 0 0 0.3rem 0; font-size: 1.02rem; }
+    .hub-card p { color: #CBD5E1; font-size: 0.88rem; margin: 0; }
 </style>
 """, unsafe_allow_html=True)
+
 def cle_tri_naturel(num_str):
     txt = str(num_str).strip()
     if "/" in txt:
@@ -268,8 +318,18 @@ if not st.session_state["mode_focus"]:
     with col_top_b:
         st.markdown("""
         <div class="pokedex-banner">
-            <h1>🔴 Pokédex Manager</h1>
-            <span>Collection • Cotations • Classeurs • Radar d'achat</span>
+            <div class="pokedex-left">
+                <div class="pokedex-lens"></div>
+                <div>
+                    <div class="pokedex-leds">
+                        <span class="led led-r"></span>
+                        <span class="led led-y"></span>
+                        <span class="led led-g"></span>
+                    </div>
+                    <h1>Pokédex Manager</h1>
+                </div>
+            </div>
+            <span class="pokedex-badge">Collection • Cotations • Classeurs • Radar</span>
         </div>
         """, unsafe_allow_html=True)
 
