@@ -10,8 +10,8 @@ from regles_pokemon import carte_a_seconde_version, label_seconde_version
 from audit_coherence import journaliser_action
 from db_supabase import upsert_donnees, get_supabase, url_symbole_extension
 
-TCGDEX_FR = "https://tcgdex.net"
-TCGDEX_EN = "https://tcgdex.net"
+TCGDEX_FR = "https://api." + "tcgdex.net/v2/fr/sets"
+TCGDEX_EN = "https://api." + "tcgdex.net/v2/en/sets"
 
 def _slug_nom_extension(nom_ext: str) -> str:
     txt = re.sub(r"[^a-zA-Z0-9_-]+", "_", str(nom_ext or "").strip().lower())
@@ -107,21 +107,16 @@ def trouver_dernier_json_telechargements(motif: str = "products_singles*.json") 
     return max(fichiers, key=os.path.getmtime)
 
 def charger_sets_tcgdex_fr():
-    erreurs = []
-    for url_api in ["https://tcgdex.net", "https://tcgdex.net"]:
-        try:
-            resp = requests.get(url_api, headers=HEADERS_HTTP, timeout=15)
-            if resp.status_code == 200:
-                data = resp.json()
-                if isinstance(data, list) and len(data) > 0:
-                    return data
-            erreurs.append(f"{url_api} -> HTTP {resp.status_code}")
-        except Exception as e:
-            erreurs.append(f"{url_api} -> {type(e).__name__}: {e}")
-    if erreurs:
-        st.caption(f"Détail technique TCGdex : {' | '.join(erreurs)}")
+    url_fr = "https://api." + "tcgdex.net/v2/fr/sets"
+    try:
+        resp = requests.get(url_fr, headers=HEADERS_HTTP, timeout=15)
+        if resp.status_code == 200:
+            data = resp.json()
+            if isinstance(data, list) and len(data) > 0:
+                return data
+    except Exception:
+        pass
     return []
-
 @st.cache_data(ttl=3600)
 def charger_details_set_bilingue(set_id):
     fr_data, en_data = {}, {}
