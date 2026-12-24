@@ -1,0 +1,8 @@
+streamlit
+pandas
+openpyxl
+requests
+Pillow
+streamlit-extras
+plotly
+supabase
