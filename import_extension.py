@@ -107,15 +107,19 @@ def trouver_dernier_json_telechargements(motif: str = "products_singles*.json") 
     return max(fichiers, key=os.path.getmtime)
 
 def charger_sets_tcgdex_fr():
-    for url_api in [TCGDEX_FR, "https://tcgdex.net"]:
+    erreurs = []
+    for url_api in ["https://tcgdex.net", "https://tcgdex.net"]:
         try:
             resp = requests.get(url_api, headers=HEADERS_HTTP, timeout=15)
             if resp.status_code == 200:
                 data = resp.json()
-                if data:
+                if isinstance(data, list) and len(data) > 0:
                     return data
-        except Exception:
-            continue
+            erreurs.append(f"{url_api} -> HTTP {resp.status_code}")
+        except Exception as e:
+            erreurs.append(f"{url_api} -> {type(e).__name__}: {e}")
+    if erreurs:
+        st.caption(f"Détail technique TCGdex : {' | '.join(erreurs)}")
     return []
 
 @st.cache_data(ttl=3600)
