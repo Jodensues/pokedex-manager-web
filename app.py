@@ -347,7 +347,6 @@ with col_top_f:
 
 if not st.session_state["mode_focus"]:
     with col_top_b:
-        st.markdown("""
         url_pikachu = "https://raw.githubusercontent." + "com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
         st.markdown(f"""
         <div class="pokedex-banner">
