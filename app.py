@@ -72,15 +72,14 @@ if "mode_focus" not in st.session_state:
 st.markdown("""
 <style>
     /* Décor de fond immersif : Nuit étoilée au Mont Couronné & Légendaires */
+    /* Décor de fond immersif : Nuit étoilée, Mont Couronné & Pokéball lumineuse */
     .stApp {
-        background-color: #090D16 !important;
+        background-color: #080C17 !important;
         background-image:
-            radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.16) 0%, transparent 32%),
-            radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.18) 0%, transparent 38%),
-            linear-gradient(180deg, rgba(9, 13, 22, 0.72) 0%, rgba(11, 17, 32, 0.88) 55%, rgba(7, 10, 18, 0.96) 100%),
-            url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1440 800'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230B132B'/%3E%3Cstop offset='50%25' stop-color='%231C2541'/%3E%3Cstop offset='100%25' stop-color='%23090D16'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='800' fill='url(%23sky)'/%3E%3Ccircle cx='1180' cy='150' r='55' fill='%23FDE68A' opacity='0.22'/%3E%3Ccircle cx='1180' cy='150' r='36' fill='%23FEF3C7' opacity='0.35'/%3E%3Ccircle cx='220' cy='110' r='2' fill='%23FFF' opacity='0.7'/%3E%3Ccircle cx='480' cy='90' r='2.5' fill='%237DD3FC' opacity='0.8'/%3E%3Ccircle cx='760' cy='130' r='2' fill='%23FFF' opacity='0.6'/%3E%3Ccircle cx='980' cy='80' r='2' fill='%23FDE68A' opacity='0.7'/%3E%3Cpath d='M0 620 L260 360 L480 540 L740 280 L1020 520 L1260 340 L1440 500 L1440 800 L0 800 Z' fill='%23111827' opacity='0.85'/%3E%3Cpath d='M0 680 L340 480 L640 640 L920 420 L1220 610 L1440 540 L1440 800 L0 800 Z' fill='%230B0F19'/%3E%3Ccircle cx='720' cy='410' r='160' fill='none' stroke='%23E3350D' stroke-width='8' opacity='0.09'/%3E%3Cline x1='560' y1='410' x2='880' y2='410' stroke='%23E3350D' stroke-width='8' opacity='0.09'/%3E%3Ccircle cx='720' cy='410' r='38' fill='%230B0F19' stroke='%23E3350D' stroke-width='8' opacity='0.12'/%3E%3C/svg%3E") !important;
-        background-size: cover !important;
-        background-attachment: fixed !important;
+            radial-gradient(circle at 85% 15%, rgba(250, 204, 21, 0.22) 0%, transparent 30%),
+            radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.22) 0%, transparent 38%),
+            radial-gradient(circle at 50% 85%, rgba(227, 53, 13, 0.18) 0%, transparent 45%),
+            repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 14px) !important;
         color: #F8FAFC !important;
     }
     .block-container { padding-top: 1.6rem !important; padding-bottom: 1.8rem !important; }
@@ -349,6 +348,8 @@ with col_top_f:
 if not st.session_state["mode_focus"]:
     with col_top_b:
         st.markdown("""
+        url_pikachu = "https://raw.githubusercontent." + "com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
+        st.markdown(f"""
         <div class="pokedex-banner">
             <div class="pokedex-left">
                 <div class="pokedex-lens"></div>
@@ -359,9 +360,10 @@ if not st.session_state["mode_focus"]:
                         <span class="led led-g"></span>
                     </div>
                     <h1>Pokédex Manager</h1>
+                    <span class="pokedex-badge">⚡ Collection • Cotations • Classeurs • Radar</span>
                 </div>
             </div>
-            <span class="pokedex-badge">Collection • Cotations • Classeurs • Radar</span>
+            <img src="{url_pikachu}" style="height:82px; filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.85));" alt="Pikachu"/>
         </div>
         """, unsafe_allow_html=True)
 
@@ -564,7 +566,24 @@ with tab_ext:
     nb_poss_v2 = int((df_e["Coll. Reverse"] > 0).sum())
     nb_tot_v2 = int(df_e["_a_v2"].sum())
 
-    st.progress(pct_comp / 100, text=f"Avancement : {nb_poss_uniq}/{nb_cartes_ext} uniques ({pct_comp:.1f}%) • Std : {nb_poss_std}/{nb_cartes_ext} • {lbl_v2} : {nb_poss_v2}/{nb_tot_v2}")
+    if pct_comp >= 100:
+        ball_id, ball_nom, ball_col = "master-ball", "Master Ball (100 % !)", "#C084FC"
+    elif pct_comp >= 75:
+        ball_id, ball_nom, ball_col = "ultra-ball", "Hyper Ball (≥ 75 %)", "#FACC15"
+    elif pct_comp >= 40:
+        ball_id, ball_nom, ball_col = "great-ball", "Super Ball (≥ 40 %)", "#38BDF8"
+    else:
+        ball_id, ball_nom, ball_col = "poke-ball", "Poké Ball (< 40 %)", "#F87171"
+    url_ball = "https://raw.githubusercontent." + f"com/PokeAPI/sprites/master/sprites/items/{ball_id}.png"
+
+    st.markdown(f"""
+    <div style="display:flex; align-items:center; gap:10px; background:rgba(15,23,42,0.85); border:1px solid {ball_col}; border-radius:12px; padding:6px 14px; margin-bottom:6px;">
+        <img src="{url_ball}" style="width:32px; height:32px;" />
+        <span style="color:{ball_col}; font-weight:800;">Rang : {ball_nom}</span>
+        <span style="color:#E2E8F0; font-size:0.9rem;">• {nb_poss_uniq}/{nb_cartes_ext} uniques ({pct_comp:.1f}%) • Std : {nb_poss_std}/{nb_cartes_ext} • {lbl_v2} : {nb_poss_v2}/{nb_tot_v2}</span>
+    </div>
+    """, unsafe_allow_html=True)
+    st.progress(pct_comp / 100)
     k1, k2, k3, k4, k5, k6, k7 = st.columns(7)
     k1.metric("Cartes ext.", nb_cartes_ext)
     k2.metric("Uniques", f"{nb_poss_uniq} ({nb_manq} manq.)")
