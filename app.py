@@ -225,15 +225,17 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 def cle_tri_naturel(num_str):
-    txt = str(num_str).strip()
+    import re
+    txt = str(num_str or "").strip().lower()
     if "/" in txt:
         txt = txt.split("/")[0].strip()
-    if txt.isdigit():
-        return (0, int(txt), txt)
-    chiffres = "".join(c for c in txt if c.isdigit())
-    if chiffres:
-        return (1, int(chiffres), txt)
-    return (2, 0, txt)
+    m_num = re.match(r"^(\d+)(.*)$", txt)
+    if m_num:
+        return (0, int(m_num.group(1)), m_num.group(2).strip())
+    m_pref = re.match(r"^([a-z]+)(\d+)(.*)$", txt)
+    if m_pref:
+        return (1, int(m_pref.group(2)), m_pref.group(1) + m_pref.group(3).strip())
+    return (2, 999999, txt)
 
 def charger_donnees():
     df = charger_table("cartes")
