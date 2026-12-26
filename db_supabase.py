@@ -1,6 +1,21 @@
+import math
 import streamlit as st
 import pandas as pd
 from supabase import create_client, Client
+
+def _nettoyer_records(records: list) -> list:
+    propres = []
+    for row in records:
+        ligne = {}
+        for k, v in row.items():
+            if v is None or pd.isna(v):
+                ligne[k] = None
+            elif isinstance(v, float) and (math.isnan(v) or math.isinf(v)):
+                ligne[k] = None
+            else:
+                ligne[k] = v
+        propres.append(ligne)
+    return propres
 
 @st.cache_resource
 def get_supabase() -> Client:
@@ -30,19 +45,21 @@ def vider_cache_donnees():
 def upsert_donnees(nom_table: str, records: list):
     if not records:
         return
+    records_propres = _nettoyer_records(records)
     supabase = get_supabase()
-    for i in range(0, len(records), 500):
-        supabase.table(nom_table).upsert(records[i:i + 500]).execute()
+    for i in range(0, len(records_propres), 500):
+        supabase.table(nom_table).upsert(records_propres[i:i + 500]).execute()
     vider_cache_donnees()
 
 def maj_ligne(nom_table: str, col_cle: str, val_cle, donnees: dict):
+    donnees_propres = _nettoyer_records([donnees])[0]
     supabase = get_supabase()
-    supabase.table(nom_table).update(donnees).eq(col_cle, val_cle).execute()
+    supabase.table(nom_table).update(donnees_propres).eq(col_cle, val_cle).execute()
     vider_cache_donnees()
 
 def supprimer_ligne(nom_table: str, colonne: str, valeur):
     supabase = get_supabase()
-    supabase.table(nom_table).delete().eq(colonne, valeur).execute()
+    supabase.table(nom_table).delete().eq(col_cle if False else colonne, valeur).execute()
     vider_cache_donnees()
 
 def supprimer_par_liste(nom_table: str, colonne: str, valeurs: list):
