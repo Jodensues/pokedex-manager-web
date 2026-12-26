@@ -11,13 +11,13 @@ from regles_pokemon import carte_a_seconde_version
 from wishlist_radar import afficher_conseiller_et_calculateur_budget
 from db_supabase import url_image_classeur
 
-def _afficher_tranche_calibree(url_img: str, hauteur_px: int = 220):
+def _afficher_tranche_calibree(url_img: str, hauteur_px: int = 230):
     st.markdown(
         f"""
         <div style="height:{hauteur_px}px; width:100%; display:flex; align-items:center; justify-content:center;
                     background:rgba(15, 23, 42, 0.55); border:1px solid rgba(56, 189, 248, 0.25);
-                    border-radius:10px; padding:6px; margin-bottom:8px; box-sizing:border-box;">
-            <img src="{url_img}" style="max-height:100%; max-width:100%; width:auto; height:auto;
+                    border-radius:10px; padding:6px; margin-bottom:8px; box-sizing:border-box; overflow:hidden;">
+            <img src="{url_img}" style="height:100%; width:auto; max-width:100%;
                  object-fit:contain; border-radius:6px;" />
         </div>
         """,
