@@ -11,6 +11,19 @@ from regles_pokemon import carte_a_seconde_version
 from wishlist_radar import afficher_conseiller_et_calculateur_budget
 from db_supabase import url_image_classeur
 
+def _afficher_tranche_calibree(url_img: str, hauteur_px: int = 220):
+    st.markdown(
+        f"""
+        <div style="height:{hauteur_px}px; width:100%; display:flex; align-items:center; justify-content:center;
+                    background:rgba(15, 23, 42, 0.55); border:1px solid rgba(56, 189, 248, 0.25);
+                    border-radius:10px; padding:6px; margin-bottom:8px; box-sizing:border-box;">
+            <img src="{url_img}" style="max-height:100%; max-width:100%; width:auto; height:auto;
+                 object-fit:contain; border-radius:6px;" />
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
 def afficher_module_vue_globale(df: pd.DataFrame, db_path: str = ""):
     st.subheader("📚 Ma Bibliothèque de Classeurs (Vue Étagère)")
     df_c = charger_config_classeurs(db_path)
@@ -35,7 +48,7 @@ def afficher_module_vue_globale(df: pd.DataFrame, db_path: str = ""):
             cols = st.columns(nb_cols)
             for idx, img_nom in enumerate(lot):
                 with cols[idx]:
-                    st.image(url_image_classeur(img_nom), width=115)
+                    _afficher_tranche_calibree(url_image_classeur(img_nom), hauteur_px=220)
                     grp_img = config_par_image.get(img_nom)
                     if grp_img is not None and not grp_img.empty:
                         noms_cl = sorted(grp_img["Nom_Classeur"].dropna().unique(), key=cle_tri_naturel)
@@ -73,7 +86,7 @@ def afficher_module_vue_globale(df: pd.DataFrame, db_path: str = ""):
             with col_courante:
                 st.markdown(f"**📁 {nom_cl}** ({int(row_cl['Format_Page'])} cases)")
                 if img_nom:
-                    st.image(url_image_classeur(img_nom), width=110)
+                    _afficher_tranche_calibree(url_image_classeur(img_nom), hauteur_px=220)
                 for _, r_e in exts_cl.iterrows():
                     nb_c = len(df[df["Extension"] == r_e["Extension"]])
                     nb_p = max(1, ((nb_c - 1) // int(r_e["Format_Page"])) + 1) if nb_c > 0 else 1
