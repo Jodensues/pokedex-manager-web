@@ -11,22 +11,29 @@ from regles_pokemon import carte_a_seconde_version
 from wishlist_radar import afficher_conseiller_et_calculateur_budget
 from db_supabase import url_image_classeur
 
-def _afficher_tranche_calibree(url_img: str, largeur_px: int = 115, hauteur_px: int = 190):
-    st.markdown(
-        f"""
-        <div style="width:{largeur_px}px !important; height:{hauteur_px}px !important;
-                    overflow:hidden; border-radius:8px; margin-bottom:8px;
-                    border:1px solid rgba(56, 189, 248, 0.3); background:#0F172A;">
-            <img src="{url_img}" style="width:{largeur_px}px !important; height:{hauteur_px}px !important;
-                 object-fit:cover !important; object-position:center !important; display:block;" />
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
 def afficher_module_vue_globale(df: pd.DataFrame, db_path: str = ""):
     st.subheader("📚 Ma Bibliothèque de Classeurs (Vue Étagère)")
     df_c = charger_config_classeurs(db_path)
+
+    st.markdown(
+        """
+        <style>
+        div[data-testid="stImage"] {
+            height: 185px !important;
+            display: flex !important;
+            align-items: flex-end !important;
+            justify-content: flex-start !important;
+            margin-bottom: 6px !important;
+        }
+        div[data-testid="stImage"] img {
+            max-height: 185px !important;
+            width: 115px !important;
+            object-fit: contain !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
     images_tranches = [img for img in lister_images_tranches() if img != "(Aucune image)"]
     config_par_image = {}
@@ -48,7 +55,7 @@ def afficher_module_vue_globale(df: pd.DataFrame, db_path: str = ""):
             cols = st.columns(nb_cols)
             for idx, img_nom in enumerate(lot):
                 with cols[idx]:
-                    _afficher_tranche_calibree(url_image_classeur(img_nom), hauteur_px=220)
+                    st.image(url_image_classeur(img_nom), width=115)
                     grp_img = config_par_image.get(img_nom)
                     if grp_img is not None and not grp_img.empty:
                         noms_cl = sorted(grp_img["Nom_Classeur"].dropna().unique(), key=cle_tri_naturel)
@@ -86,7 +93,7 @@ def afficher_module_vue_globale(df: pd.DataFrame, db_path: str = ""):
             with col_courante:
                 st.markdown(f"**📁 {nom_cl}** ({int(row_cl['Format_Page'])} cases)")
                 if img_nom:
-                    _afficher_tranche_calibree(url_image_classeur(img_nom), hauteur_px=220)
+                    st.image(url_image_classeur(img_nom), width=110)
                 for _, r_e in exts_cl.iterrows():
                     nb_c = len(df[df["Extension"] == r_e["Extension"]])
                     nb_p = max(1, ((nb_c - 1) // int(r_e["Format_Page"])) + 1) if nb_c > 0 else 1
@@ -95,6 +102,7 @@ def afficher_module_vue_globale(df: pd.DataFrame, db_path: str = ""):
                 bilan = calculer_bilan_financier_classeur(df, nom_cl, db_path)
                 st.caption(f"💰 {bilan['valeur_actuelle']:,.2f} € (Reste Std : {bilan['cout_completion_std']:,.2f} €)")
                 st.progress(min(1.0, bilan["pct_financier"] / 100.0))
+
     st.divider()
     st.subheader("📊 Avancement Global par Extension")
 
