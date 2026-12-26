@@ -11,20 +11,18 @@ from regles_pokemon import carte_a_seconde_version
 from wishlist_radar import afficher_conseiller_et_calculateur_budget
 from db_supabase import url_image_classeur
 
-def _afficher_tranche_calibree(url_img: str, hauteur_px: int = 230):
+def _afficher_tranche_calibree(url_img: str, largeur_px: int = 115, hauteur_px: int = 190):
     st.markdown(
         f"""
-        <div style="height:{hauteur_px}px !important; min-height:{hauteur_px}px !important; max-height:{hauteur_px}px !important;
-                    width:100%; display:flex; align-items:center; justify-content:center;
-                    background:rgba(15, 23, 42, 0.55); border:1px solid rgba(56, 189, 248, 0.25);
-                    border-radius:10px; padding:6px; margin-bottom:8px; box-sizing:border-box; overflow:hidden;">
-            <img src="{url_img}" style="height:{hauteur_px - 14}px !important; width:auto !important; max-width:100% !important;
-                 object-fit:fill !important; border-radius:6px;" />
+        <div style="width:{largeur_px}px !important; height:{hauteur_px}px !important;
+                    overflow:hidden; border-radius:8px; margin-bottom:8px;
+                    border:1px solid rgba(56, 189, 248, 0.3); background:#0F172A;">
+            <img src="{url_img}" style="width:{largeur_px}px !important; height:{hauteur_px}px !important;
+                 object-fit:cover !important; object-position:center !important; display:block;" />
         </div>
         """,
         unsafe_allow_html=True,
     )
-
 
 def afficher_module_vue_globale(df: pd.DataFrame, db_path: str = ""):
     st.subheader("📚 Ma Bibliothèque de Classeurs (Vue Étagère)")
