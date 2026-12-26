@@ -11,29 +11,17 @@ from regles_pokemon import carte_a_seconde_version
 from wishlist_radar import afficher_conseiller_et_calculateur_budget
 from db_supabase import url_image_classeur
 
+def _afficher_tranche_compacte(url_img: str):
+    st.markdown(
+        f'<div style="height:185px; width:115px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:6px;">'
+        f'<img src="{url_img}" style="max-height:185px; max-width:115px; width:auto; height:auto; object-fit:contain; border-radius:4px;" />'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
 def afficher_module_vue_globale(df: pd.DataFrame, db_path: str = ""):
     st.subheader("📚 Ma Bibliothèque de Classeurs (Vue Étagère)")
     df_c = charger_config_classeurs(db_path)
-
-    st.markdown(
-        """
-        <style>
-        div[data-testid="stImage"] {
-            height: 185px !important;
-            display: flex !important;
-            align-items: flex-end !important;
-            justify-content: flex-start !important;
-            margin-bottom: 6px !important;
-        }
-        div[data-testid="stImage"] img {
-            max-height: 185px !important;
-            width: 115px !important;
-            object-fit: contain !important;
-        }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
 
     images_tranches = [img for img in lister_images_tranches() if img != "(Aucune image)"]
     config_par_image = {}
@@ -55,7 +43,7 @@ def afficher_module_vue_globale(df: pd.DataFrame, db_path: str = ""):
             cols = st.columns(nb_cols)
             for idx, img_nom in enumerate(lot):
                 with cols[idx]:
-                    st.image(url_image_classeur(img_nom), width=115)
+                    _afficher_tranche_compacte(url_image_classeur(img_nom))
                     grp_img = config_par_image.get(img_nom)
                     if grp_img is not None and not grp_img.empty:
                         noms_cl = sorted(grp_img["Nom_Classeur"].dropna().unique(), key=cle_tri_naturel)
@@ -93,7 +81,7 @@ def afficher_module_vue_globale(df: pd.DataFrame, db_path: str = ""):
             with col_courante:
                 st.markdown(f"**📁 {nom_cl}** ({int(row_cl['Format_Page'])} cases)")
                 if img_nom:
-                    st.image(url_image_classeur(img_nom), width=110)
+                    _afficher_tranche_compacte(url_image_classeur(img_nom))
                 for _, r_e in exts_cl.iterrows():
                     nb_c = len(df[df["Extension"] == r_e["Extension"]])
                     nb_p = max(1, ((nb_c - 1) // int(r_e["Format_Page"])) + 1) if nb_c > 0 else 1
