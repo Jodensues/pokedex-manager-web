@@ -108,3 +108,15 @@ def calculer_emplacement_classeur(position_dans_set: int, format_page: int, page
         "coord": coord,
         "resume": f"Page {page} • Case {case}/{fmt} ({coord})"
     }
+
+def cle_tri_numero(numero) -> tuple:
+    s = str(numero or "").strip().lower()
+    if "/" in s:
+        s = s.split("/")[0].strip()
+    m_num = re.match(r"^(\d+)(.*)$", s)
+    if m_num:
+        return (0, int(m_num.group(1)), m_num.group(2).strip())
+    m_pref = re.match(r"^([a-z]+)(\d+)(.*)$", s)
+    if m_pref:
+        return (1, int(m_pref.group(2)), m_pref.group(1) + m_pref.group(3).strip())
+    return (2, 999999, s)
