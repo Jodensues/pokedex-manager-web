@@ -14,15 +14,17 @@ from db_supabase import url_image_classeur
 def _afficher_tranche_calibree(url_img: str, hauteur_px: int = 230):
     st.markdown(
         f"""
-        <div style="height:{hauteur_px}px; width:100%; display:flex; align-items:center; justify-content:center;
+        <div style="height:{hauteur_px}px !important; min-height:{hauteur_px}px !important; max-height:{hauteur_px}px !important;
+                    width:100%; display:flex; align-items:center; justify-content:center;
                     background:rgba(15, 23, 42, 0.55); border:1px solid rgba(56, 189, 248, 0.25);
                     border-radius:10px; padding:6px; margin-bottom:8px; box-sizing:border-box; overflow:hidden;">
-            <img src="{url_img}" style="height:100%; width:auto; max-width:100%;
-                 object-fit:contain; border-radius:6px;" />
+            <img src="{url_img}" style="height:{hauteur_px - 14}px !important; width:auto !important; max-width:100% !important;
+                 object-fit:fill !important; border-radius:6px;" />
         </div>
         """,
         unsafe_allow_html=True,
     )
+
 
 def afficher_module_vue_globale(df: pd.DataFrame, db_path: str = ""):
     st.subheader("📚 Ma Bibliothèque de Classeurs (Vue Étagère)")
