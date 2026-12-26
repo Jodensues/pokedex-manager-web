@@ -35,7 +35,7 @@ def afficher_module_vue_globale(df: pd.DataFrame, db_path: str = ""):
             cols = st.columns(nb_cols)
             for idx, img_nom in enumerate(lot):
                 with cols[idx]:
-                    with st.container(height=440, border=False):
+                    with st.container(height=580, border=False):
                         st.image(url_image_classeur(img_nom), width=115)
                     grp_img = config_par_image.get(img_nom)
                     if grp_img is not None and not grp_img.empty:
@@ -74,7 +74,7 @@ def afficher_module_vue_globale(df: pd.DataFrame, db_path: str = ""):
             with col_courante:
                 st.markdown(f"**📁 {nom_cl}** ({int(row_cl['Format_Page'])} cases)")
                 if img_nom:
-                    with st.container(height=440, border=False):
+                    with st.container(height=580, border=False):
                         st.image(url_image_classeur(img_nom), width=110)
                 for _, r_e in exts_cl.iterrows():
                     nb_c = len(df[df["Extension"] == r_e["Extension"]])
